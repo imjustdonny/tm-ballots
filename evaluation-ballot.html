@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toastmasters Evaluation Contest Scorecard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for Inter font and some default styling -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'tm-red': '#C40C39',
+                        'tm-blue': '#0A6EB4',
+                        'tm-gold': '#FFC72C',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-4 md:p-8">
+
+    <div id="app" class="max-w-4xl mx-auto bg-white shadow-xl rounded-xl overflow-hidden">
+
+        <!-- Header Section -->
+        <header class="bg-tm-blue text-white p-4 sm:p-6 flex flex-col sm:flex-row justify-between items-center">
+            <div class="text-xl sm:text-2xl font-bold">Toastmasters Judge's Ballot</div>
+            <div class="text-sm mt-1 sm:mt-0 font-light">Evaluation Contest</div>
+        </header>
+
+        <!-- Judge Information (Non-calculating fields) -->
+        <div class="p-4 bg-gray-50 border-b">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <input type="text" placeholder="Judge's Name (Please Print)" class="p-2 border rounded-lg focus:ring-tm-red focus:border-tm-red">
+                <input type="text" placeholder="Contest Level (e.g., Club, Area, District)" class="p-2 border rounded-lg focus:ring-tm-red focus:border-tm-red">
+            </div>
+        </div>
+
+        <!-- Main Scorecard Table -->
+        <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+
+                <!-- Table Header -->
+                <thead class="bg-tm-red text-white sticky top-0">
+                    <tr>
+                        <th scope="col" class="header-text px-2 py-3 text-left text-xs font-medium uppercase tracking-wider w-1/3 sm:w-1/4">
+                            Judging Items
+                        </th>
+                        <th scope="col" class="header-text px-1 py-3 text-center text-xs font-medium uppercase tracking-wider w-1/6">
+                            Max Points
+                        </th>
+                        <!-- Contestant Columns (Limited to 3) -->
+                        <th scope="col" id="contestant-header-1" class="header-text px-1 py-3 text-center text-xs font-medium uppercase tracking-wider w-1/6">
+                            Contestant 1
+                        </th>
+                        <th scope="col" id="contestant-header-2" class="header-text px-1 py-3 text-center text-xs font-medium uppercase tracking-wider w-1/6">
+                            Contestant 2
+                        </th>
+                        <th scope="col" id="contestant-header-3" class="header-text px-1 py-3 text-center text-xs font-medium uppercase tracking-wider w-1/6">
+                            Contestant 3
+                        </th>
+                    </tr>
+                    <!-- Contestant Name Input Row -->
+                    <tr>
+                        <th class="px-2 py-2 text-xs text-left bg-tm-blue/90 text-white font-normal" colspan="2">
+                            Enter Contestant Name:
+                        </th>
+                        <td class="bg-white/90 p-1">
+                            <input type="text" id="name-1" placeholder="Name 1" class="w-full text-center text-sm font-medium border rounded-md p-1" oninput="updateHeader(1)">
+                        </td>
+                        <td class="bg-white/90 p-1">
+                            <input type="text" id="name-2" placeholder="Name 2" class="w-full text-center text-sm font-medium border rounded-md p-1" oninput="updateHeader(2)">
+                        </td>
+                        <td class="bg-white/90 p-1">
+                            <input type="text" id="name-3" placeholder="Name 3" class="w-full text-center text-sm font-medium border rounded-md p-1" oninput="updateHeader(3)">
+                        </td>
+                    </tr>
+                </thead>
+
+                <!-- Table Body -->
+                <tbody class="divide-y divide-gray-100 text-gray-700">
+
+                    <!-- Row 1: Analytical Quality (Max 40) -->
+                    <tr data-max="40">
+                        <td class="px-2 py-2 text-sm font-medium">Analytical Quality (Clear, Focused)</td>
+                        <td class="px-1 py-2 text-center text-sm text-tm-red font-bold">40</td>
+                        <td class="p-1"><input type="number" data-id="1" data-max="40" class="score-input" min="0" max="40" value=""></td>
+                        <td class="p-1"><input type="number" data-id="2" data-max="40" class="score-input" min="0" max="40" value=""></td>
+                        <td class="p-1"><input type="number" data-id="3" data-max="40" class="score-input" min="0" max="40" value=""></td>
+                    </tr>
+
+                    <!-- Row 2: Recommendations (Max 30) -->
+                    <tr data-max="30">
+                        <td class="px-2 py-2 text-sm font-medium">Recommendations (Positive, Specific, Helpful)</td>
+                        <td class="px-1 py-2 text-center text-sm text-tm-red font-bold">30</td>
+                        <td class="p-1"><input type="number" data-id="1" data-max="30" class="score-input" min="0" max="30" value=""></td>
+                        <td class="p-1"><input type="number" data-id="2" data-max="30" class="score-input" min="0" max="30" value=""></td>
+                        <td class="p-1"><input type="number" data-id="3" data-max="30" class="score-input" min="0" max="30" value=""></td>
+                    </tr>
+
+                    <!-- Row 3: Technique (Max 15) -->
+                    <tr data-max="15">
+                        <td class="px-2 py-2 text-sm font-medium">Technique (Sympathetic, Sensitive, Motivational)</td>
+                        <td class="px-1 py-2 text-center text-sm text-tm-red font-bold">15</td>
+                        <td class="p-1"><input type="number" data-id="1" data-max="15" class="score-input" min="0" max="15" value=""></td>
+                        <td class="p-1"><input type="number" data-id="2" data-max="15" class="score-input" min="0" max="15" value=""></td>
+                        <td class="p-1"><input type="number" data-id="3" data-max="15" class="score-input" min="0" max="15" value=""></td>
+                    </tr>
+
+                    <!-- Row 4: Summation (Max 15) -->
+                    <tr data-max="15">
+                        <td class="px-2 py-2 text-sm font-medium">Summation (Concise, Encouraging)</td>
+                        <td class="px-1 py-2 text-center text-sm text-tm-red font-bold">15</td>
+                        <td class="p-1"><input type="number" data-id="1" data-max="15" class="score-input" min="0" max="15" value=""></td>
+                        <td class="p-1"><input type="number" data-id="2" data-max="15" class="score-input" min="0" max="15" value=""></td>
+                        <td class="p-1"><input type="number" data-id="3" data-max="15" class="score-input" min="0" max="15" value=""></td>
+                    </tr>
+
+                    <!-- Total Score Row -->
+                    <tr class="bg-tm-gold/20 font-bold category-row">
+                        <td class="px-2 py-3 text-sm uppercase">TOTAL SCORE (100 Points Possible)</td>
+                        <td class="px-1 py-3 text-center text-tm-red text-sm">100</td>
+                        <td class="p-1 text-center text-lg"><span id="total-score-1" class="text-tm-blue">0</span></td>
+                        <td class="p-1 text-center text-lg"><span id="total-score-2" class="text-tm-blue">0</span></td>
+                        <td class="p-1 text-center text-lg"><span id="total-score-3" class="text-tm-blue">0</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Official Ballot Section (Manual Entry) -->
+        <div class="p-4 sm:p-6 border-t bg-gray-50">
+            <h3 class="text-lg font-semibold mb-3">Judge's Official Ballot (Manual Rank)</h3>
+            <p class="text-sm italic mb-4">NOTE: Votes must be cast for first, second and third place or the ballot will be voided.</p>
+            <div class="space-y-3">
+                <div class="flex items-center gap-3">
+                    <label for="rank-1" class="text-sm font-medium text-gray-700 w-40 flex-shrink-0">First Place (3 points):</label>
+                    <input type="text" id="rank-1" placeholder="Name/Contestant #" class="flex-1 p-2 border-2 border-tm-gold rounded-lg focus:ring-tm-gold focus:border-tm-gold" readonly>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label for="rank-2" class="text-sm font-medium text-gray-700 w-40 flex-shrink-0">Second Place (2 points):</label>
+                    <input type="text" id="rank-2" placeholder="Name/Contestant #" class="flex-1 p-2 border-2 border-tm-blue/50 rounded-lg focus:ring-tm-blue focus:border-tm-blue" readonly>
+                </div>
+                <div class="flex items-center gap-3">
+                    <label for="rank-3" class="text-sm font-medium text-gray-700 w-40 flex-shrink-0">Third Place (1 point):</label>
+                    <input type="text" id="rank-3" placeholder="Name/Contestant #" class="flex-1 p-2 border-2 border-tm-red/50 rounded-lg focus:ring-tm-red focus:border-tm-red" readonly>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Signature -->
+        <div class="p-4 sm:p-6 border-t bg-gray-50 text-sm">
+            <!-- Notice -->
+            <p class="mb-4 text-gray-600 italic">This is an unofficial ballot for Toastmasters Evaluation Contest. Please detach and submit the physical ballot to the chief judge.</p>
+
+            <!-- Signature Area Container -->
+            <div class="border-t border-gray-300 pt-4 flex flex-col sm:flex-row gap-6 items-start">
+
+                <!-- Judge's Name Section -->
+                <div class="flex-1 w-full">
+                    <!-- The 'for' attribute links the label to the input for better accessibility -->
+                    <label for="judgeName" class="font-medium text-gray-800">Judge's Name:</label>
+                    <input id="judgeName" type="text" placeholder="Print name here"
+                        class="mt-1 block w-full p-1 border-b-2 border-gray-400 bg-transparent focus:border-blue-500 focus:outline-none transition-colors duration-200">
+                </div>
+
+                <!-- Judge's Signature Section -->
+                <div class="flex-1 w-full">
+                    <span class="font-medium text-gray-800">Judge's Signature:</span>
+                    <!-- This div creates a responsive line that scales with the container width -->
+                    <div class="mt-1 w-full pt-6 border-b-2 border-gray-400"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Number of contestants we are tracking
+        const NUM_CONTESTANTS = 3;
+
+        // Elements for score input and display
+        const scoreInputs = document.querySelectorAll('.score-input');
+        const totalScoreSpans = [];
+        for (let i = 1; i <= NUM_CONTESTANTS; i++) {
+            totalScoreSpans.push(document.getElementById(`total-score-${i}`));
+        }
+
+        /**
+         * Calculates the total score for a given contestant ID and updates the display.
+         * @param {number} contestantId - The ID of the contestant (1, 2, or 3).
+         */
+        function calculateTotalScore(contestantId) {
+            let total = 0;
+            const inputs = document.querySelectorAll(`.score-input[data-id="${contestantId}"]`);
+
+            inputs.forEach(input => {
+                const max = parseInt(input.dataset.max);
+                // Ensure value is a number, clamp it between 0 and max, and then add to total
+                let value = parseInt(input.value) || 0;
+
+                if (value < 0) {
+                    value = 0;
+                } else if (value > max) {
+                    value = max;
+                }
+
+                // Update the input field with the clamped value (important for user feedback)
+                input.value = value;
+
+                total += value;
+            });
+
+            // Update the display for this contestant's total score
+            totalScoreSpans[contestantId - 1].textContent = total;
+        }
+
+        /**
+         * Updates the ranking fields based on total scores
+         */
+        function updateRankings() {
+            // Get all contestants with their scores and names
+            const contestants = [];
+            for (let i = 1; i <= NUM_CONTESTANTS; i++) {
+                const score = parseInt(totalScoreSpans[i - 1].textContent) || 0;
+                const nameInput = document.getElementById(`name-${i}`);
+                const name = nameInput ? nameInput.value.trim() : '';
+                const displayName = name || `Contestant ${i}`;
+
+                contestants.push({
+                    id: i,
+                    score: score,
+                    name: displayName
+                });
+            }
+
+            // Sort by score (highest first)
+            contestants.sort((a, b) => b.score - a.score);
+
+            // Update ranking fields
+            const rankInputs = [
+                document.getElementById('rank-1'),
+                document.getElementById('rank-2'),
+                document.getElementById('rank-3')
+            ];
+
+            rankInputs.forEach((input, index) => {
+                if (input && contestants[index]) {
+                    const contestant = contestants[index];
+                    input.value = `${contestant.name} (Score: ${contestant.score})`;
+                } else if (input) {
+                    input.value = '';
+                }
+            });
+        }
+
+        /**
+         * Global event listener to recalculate scores whenever any input changes.
+         */
+        function handleInput(event) {
+            const contestantId = parseInt(event.target.dataset.id);
+            if (!isNaN(contestantId)) {
+                calculateTotalScore(contestantId);
+                updateRankings();
+            }
+        }
+
+        /**
+         * Updates the column header with the contestant's name as they type it.
+         * @param {number} contestantId - The ID of the contestant (1, 2, or 3).
+         */
+        function updateHeader(contestantId) {
+            const nameInput = document.getElementById(`name-${contestantId}`);
+            const header = document.getElementById(`contestant-header-${contestantId}`);
+            const name = nameInput.value.trim();
+
+            if (name) {
+                header.textContent = name;
+            } else {
+                header.textContent = `Contestant ${contestantId}`;
+            }
+
+            // Update rankings when name changes
+            updateRankings();
+        }
+
+        /**
+         * Initialization function
+         */
+        function initialize() {
+            // Attach the single input listener to all score inputs
+            scoreInputs.forEach(input => {
+                // Ensure default calculation on load (even if values are empty)
+                input.addEventListener('input', handleInput);
+                input.addEventListener('change', handleInput); // Use 'change' for better mobile compatibility on blur
+            });
+
+            // Initialize all totals to 0
+            for (let i = 1; i <= NUM_CONTESTANTS; i++) {
+                 calculateTotalScore(i);
+            }
+
+            // Initialize rankings
+            updateRankings();
+        }
+
+        // Run initialization when the DOM is fully loaded
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+
+</body>
+</html>
